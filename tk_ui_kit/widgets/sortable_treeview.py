@@ -2,6 +2,13 @@ import tkinter as tk
 from tkinter import ttk
 from typing import List, Tuple, Callable, Optional, Any, Dict
 
+from ..theme import track
+
+
+def _heading_label(col_name: str) -> str:
+    """Readable, letter-spaced heading: 'yt_best_title' -> 'Y T B E S T ...'."""
+    return track(col_name.replace("_", " "))
+
 
 class SortableTreeview(ttk.Frame):
     """Reusable treeview with sorting and scrollbar."""
@@ -49,7 +56,7 @@ class SortableTreeview(ttk.Frame):
         # Configure columns
         for col_name, col_width in columns:
             self.tree.heading(
-                col_name, text=col_name, command=lambda c=col_name: self._on_sort(c)
+                col_name, text=_heading_label(col_name), command=lambda c=col_name: self._on_sort(c)
             )
             self.tree.column(col_name, width=col_width)
 
@@ -72,7 +79,7 @@ class SortableTreeview(ttk.Frame):
 
         # Update headers to show sort direction
         for col_name in self.columns.keys():
-            header_text = col_name
+            header_text = _heading_label(col_name)
             if col_name == column:
                 header_text += " ▼" if self.sort_reverse else " ▲"
             self.tree.heading(

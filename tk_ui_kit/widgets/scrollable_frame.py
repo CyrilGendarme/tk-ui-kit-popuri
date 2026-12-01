@@ -1,17 +1,25 @@
 import tkinter as tk
 from tkinter import ttk
-from ..theme import BG
+from ..theme import BG, SPACE_LG
+from .layout import space_grid
 
 
 class ScrollableFrame(ttk.Frame):
-    """A scrollable frame container."""
+    """A scrollable frame container.
 
-    def __init__(self, parent, **kwargs):
+    The content frame gets the theme's page padding. With `auto_spacing`
+    (default), grid children laid out without padding, at any depth, get the
+    theme's spacing too, including widgets added later.
+    """
+
+    def __init__(self, parent, padding=SPACE_LG, auto_spacing: bool = True, **kwargs):
         super().__init__(parent, **kwargs)
 
         self.canvas = tk.Canvas(self, bg=BG, highlightthickness=0, bd=0)
         self.scrollbar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
-        self._inner = ttk.Frame(self.canvas)
+        self._inner = ttk.Frame(self.canvas, padding=padding)
+        self._auto_spacing = auto_spacing
+        self._spacing_pending = False
         self._inner_id = self.canvas.create_window((0, 0), window=self._inner, anchor="nw")
 
         self.canvas.configure(yscrollcommand=self.scrollbar.set)
@@ -35,6 +43,15 @@ class ScrollableFrame(ttk.Frame):
 
     def _on_inner_configure(self, _):
         self.canvas.configure(scrollregion=self.canvas.bbox("all"))
+        # Content changed size (built or rebuilt): space new rows once idle.
+        if self._auto_spacing and not self._spacing_pending:
+            self._spacing_pending = True
+            self.after_idle(self._apply_spacing)
+
+    def _apply_spacing(self):
+        self._spacing_pending = False
+        if self.winfo_exists():
+            space_grid(self._inner, recursive=True)
 
     def _on_canvas_configure(self, e):
         self.canvas.itemconfig(self._inner_id, width=e.width)

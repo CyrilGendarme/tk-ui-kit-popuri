@@ -15,3 +15,6 @@ audio = ["numpy", "soundfile", "sounddevice"]
 
 [tool.setuptools.packages.find]
 include = ["tk_ui_kit*"]
+
+[tool.setuptools.package-data]
+tk_ui_kit = ["fonts/*.ttf", "fonts/*.txt"]

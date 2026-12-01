@@ -4,6 +4,8 @@ from .scrollable_frame import ScrollableFrame
 from .audio_preview_player import AudioPreviewPlayer
 from .labels import InfoLabel, HeaderLabel
 from .tracks_list import TracksList
+from .layout import space_grid
+from .app_shell import AppShell
 
 __all__ = [
     "SearchBar",
@@ -13,4 +15,6 @@ __all__ = [
     "HeaderLabel",
     "ScrollableFrame",
     "TracksList",
+    "space_grid",
+    "AppShell",
 ]
