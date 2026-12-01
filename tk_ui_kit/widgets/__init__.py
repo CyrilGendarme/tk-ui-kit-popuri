@@ -6,6 +6,8 @@ from .labels import InfoLabel, HeaderLabel
 from .tracks_list import TracksList
 from .layout import space_grid
 from .app_shell import AppShell
+from .log_view import LogView
+from .themed_listbox import ThemedListbox
 
 __all__ = [
     "SearchBar",
@@ -17,4 +19,6 @@ __all__ = [
     "TracksList",
     "space_grid",
     "AppShell",
+    "LogView",
+    "ThemedListbox",
 ]

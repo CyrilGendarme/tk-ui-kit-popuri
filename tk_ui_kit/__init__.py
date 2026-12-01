@@ -14,9 +14,11 @@ from .widgets import (
     AudioPreviewPlayer,
     HeaderLabel,
     InfoLabel,
+    LogView,
     ScrollableFrame,
     SearchBar,
     SortableTreeview,
+    ThemedListbox,
     TracksList,
     space_grid,
 )
@@ -36,9 +38,11 @@ __all__ = [
     "AudioPreviewPlayer",
     "HeaderLabel",
     "InfoLabel",
+    "LogView",
     "ScrollableFrame",
     "SearchBar",
     "SortableTreeview",
+    "ThemedListbox",
     "TracksList",
     "space_grid",
 ]

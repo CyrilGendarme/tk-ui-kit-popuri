@@ -9,6 +9,8 @@ Reusable Tkinter/ttk UI elements extracted from Rekordbox Collection Manager.
 - `tk_ui_kit.widgets`:
   - `TracksList`: searchable, sortable, optionally editable list of objects (any object with an `id` attribute; columns are attribute names).
   - `SortableTreeview`, `SearchBar`, `ScrollableFrame`, `InfoLabel`, `HeaderLabel`.
+  - `LogView`: read-only scrolling log panel (`append(message)`, `clear()`, underlying `text`).
+  - `ThemedListbox`: drop-in `tk.Listbox` with the theme colours.
   - `AudioPreviewPlayer`: play/stop/seek preview of an audio file (needs the `audio` extra).
 
 ## Install
