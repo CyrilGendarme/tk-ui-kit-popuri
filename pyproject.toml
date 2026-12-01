@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tk-ui-kit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reusable Tkinter/ttk UI kit: dark theme, tab-feature system and widgets."
 requires-python = ">=3.10"
 dependencies = []
@@ -12,9 +12,12 @@ dependencies = []
 [project.optional-dependencies]
 # Needed only by AudioPreviewPlayer.
 audio = ["numpy", "soundfile", "sounddevice"]
+# Needed only by the PyQt6 kit (qt_ui_kit).
+qt = ["PyQt6>=6.6"]
 
 [tool.setuptools.packages.find]
-include = ["tk_ui_kit*"]
+include = ["tk_ui_kit*", "qt_ui_kit*"]
 
 [tool.setuptools.package-data]
 tk_ui_kit = ["fonts/*.ttf", "fonts/*.txt"]
+qt_ui_kit = ["fonts/*.ttf", "fonts/*.txt", "icons/*.svg"]
