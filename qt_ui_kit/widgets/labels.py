@@ -17,6 +17,22 @@ class InfoLabel(QLabel):
             self.setWordWrap(True)
             self.setMaximumWidth(wraplength)
 
+    # Inside a QScrollArea, Qt does not honour a word-wrapped label's
+    # height-for-width, so the text gets clipped: pin the needed height.
+    def _fit_wrapped_height(self) -> None:
+        if self.wordWrap():
+            height = self.heightForWidth(self.width())
+            if height > 0 and self.minimumHeight() != height:
+                self.setMinimumHeight(height)
+
+    def resizeEvent(self, event) -> None:  # noqa: N802 (Qt API)
+        super().resizeEvent(event)
+        self._fit_wrapped_height()
+
+    def setText(self, text: str) -> None:  # noqa: N802 (Qt API)
+        super().setText(text)
+        self._fit_wrapped_height()
+
 
 class HeaderLabel(QLabel):
     """Section header label (role "accent": Staatliches, accent text colour).

@@ -535,3 +535,16 @@ def test_audio_preview_player_api(app, tmp_path):
     assert player.status != ""
     player.stop()
     player.seek_to(3.0)
+
+
+def test_info_label_wrapped_not_clipped_in_scroll_area(app):
+    from qt_ui_kit import InfoLabel, ScrollableFrame
+
+    area = ScrollableFrame()
+    label = InfoLabel("word " * 200, wraplength=300)
+    area.get_layout().addWidget(label)
+    area.resize(320, 200)
+    area.show()
+    app.processEvents()
+    assert label.height() >= label.heightForWidth(label.width()) > 0
+    area.close()

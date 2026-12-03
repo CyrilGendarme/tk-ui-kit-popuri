@@ -15,6 +15,7 @@ properties matched by the global style sheet:
 
 from __future__ import annotations
 
+import atexit
 from pathlib import Path
 from string import Template
 from typing import Callable
@@ -487,7 +488,22 @@ def apply_theme(app: QApplication) -> None:
     if _polisher is None:
         _polisher = _FontPolisher(app)
         app.installEventFilter(_polisher)
+        # The filter sees every widget, including Qt-internal ones (combo box
+        # popups...). Left installed during interpreter shutdown, it makes PyQt
+        # wrap objects Qt is already destroying, which segfaults on exit.
+        # atexit handlers run last-registered first, so this runs before
+        # PyQt's own exit cleanup. (Not aboutToQuit: nested app.exec() loops
+        # would remove it while the app keeps running.)
+        atexit.register(_remove_polisher)
     app.setStyleSheet(stylesheet())
+
+
+def _remove_polisher() -> None:
+    global _polisher
+    app = QApplication.instance()
+    if _polisher is not None and app is not None:
+        app.removeEventFilter(_polisher)
+    _polisher = None
 
 
 # ── Variant / role helpers ─────────────────────────────────────────────────
